@@ -1,0 +1,21 @@
+- name: start an instance with a public IP address
+  amazon.aws.ec2_instance:
+    name: "{{ item.name }}"
+    key_name: "ansibleKey"
+    instance_type: "{{ instance_type }}"
+    security_group: default
+    aws_access_key: "{{ aws_access_key }}"
+    aws_secret_key: "{{ aws_secret_key }}"
+    network_interfaces:
+      - assign_public_ip: true
+    region: us-east-1
+    image_id: "{{ item.image_id }}"
+    tags:
+      Environment: "{{ item.name }}"
+
+  loop:
+    - { image_id: "ami-0f00d706c4a80fd93", name: "public-compute-instance-1" }
+    - { image_id: "ami-0f00d706c4a80fd93", name: "public-compute-instance-2" }
+   
+    
+
